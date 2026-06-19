@@ -1,0 +1,37 @@
+Nội dung prompt
+Vai trò: Bạn là Java Debugger.
+
+Mục tiêu: Phân tích và sửa lỗi NullPointerException.
+
+Ngữ cảnh: Dựa trên mã nguồn và Stack Trace dưới đây, hãy xác định Root Cause của lỗi.
+
+Ràng buộc: Giải thích nguyên nhân lỗi, đề xuất cách sửa an toàn bằng cách khởi tạo danh sách với ArrayList, không làm mất tính đóng gói (Encapsulation) của OOP.
+
+Định dạng: Trình bày gồm: Root Cause, Cách khắc phục và mã nguồn Java hoàn chỉnh.
+Mã nguồn:
+import java.util.List;
+public class UserManager {
+    private List<String> users;
+    public void addUser(String user) {
+        users.add(user);
+    }
+}
+Stack Trace:
+Exception in thread "main" java.lang.NullPointerException:
+Cannot invoke "java.util.List.add(Object)"
+because "this.users" is null
+at UserManager.addUser(UserManager.java:7)
+at Main.main(Main.java:6)
+
+Mã nguồn an toàn
+import java.util.ArrayList;
+import java.util.List;
+public class UserManager {
+    private final List<String> users;
+    public UserManager() {
+        this.users = new ArrayList<>();
+    }
+    public void addUser(String user) {
+        users.add(user);
+    }
+}
